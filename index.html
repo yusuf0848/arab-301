@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار عرب 301</title>
+<style>
+body{font-family:Tahoma,Arial;background:#eef3f6;margin:0;padding:20px}
+.container{max-width:900px;margin:auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+h1{text-align:center;color:#2c6e91}
+.question{background:#f4f9fb;padding:15px;border-radius:10px;margin-bottom:20px}
+.options label{display:block;background:#fff;padding:10px;border-radius:8px;margin-bottom:8px;border:1px solid #dce7ec;cursor:pointer}
+.feedback{display:none;margin-top:8px;font-weight:bold}
+.correct{color:#2e7d32}
+.wrong{color:#c62828}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>اختبار تفاعلي – عرب 301</h1>
+<div id="quiz"></div>
+</div>
+
+<script>
+const questions=[
+{q:"1) أي أداة تُستخدم للاستفهام عن مضمون الجملة؟",o:["من","هل","أين","متى"],c:1},
+{q:"2) أسلوب (لا تضيّع وقتك) يُعد:",o:["أمر","نهي","استفهام","نفي"],c:1},
+{q:"3) الهمزة في الاستفهام تُستخدم لـ:",o:["النفي فقط","الأمر","الاستفهام","التمني"],c:2},
+{q:"4) أي مما يلي يُعد أسلوب أمر؟",o:["لا تكذب","حذار من الكسل","ادعُ إلى الخير","ألم تزر القدس"],c:2},
+{q:"5) (لن) تدخل على الفعل المضارع لتدل على:",o:["النفي في الماضي","النفي في الحاضر","النفي في المستقبل","التوكيد"],c:2},
+{q:"6) ما نوع الجملة: (العلم نور)؟",o:["فعلية","اسمية","استفهامية","إنشائية"],c:1},
+{q:"7) أي مما يلي يُعد أسلوب نهي؟",o:["اجتهد","لتتفوق","لا تشرك بالله","حافظ على النظام"],c:2},
+{q:"8) التيار الأدبي الذي يعبّر عن الواقع هو:",o:["الإحيائي","الرومنسي","الواقعي","الرمزي"],c:2},
+{q:"9) ما النمط الغالب في نص (ذاكرة المكان)؟",o:["سردي","وصفي","حِجاجي","تفسيري"],c:1},
+{q:"10) الصورة البلاغية في (العلم نور) هي:",o:["تشبيه بليغ","استعارة","كناية","طباق"],c:0},
+{q:"11) أي أداة تُستخدم للنفي؟",o:["هل","قد","لن","يا"],c:2},
+{q:"12) (أتحب القراءة؟) نوع الأسلوب:",o:["أمر","نهي","استفهام","نفي"],c:2},
+{q:"13) من خصائص الشعر الإحيائي:",o:["تحرر الوزن","وحدة الوزن","الشعر الحر","الرمزية"],c:1},
+{q:"14) أي مما يلي جملة فعلية؟",o:["العلم مفيد","الطلاب مجتهدون","نجح الطالب","الوطن غالٍ"],c:2},
+{q:"15) أسلوب (حذار من الكسل) يُعد:",o:["أمر","نهي","استفهام","توكيد"],c:1}
+];
+
+const quiz=document.getElementById("quiz");
+questions.forEach((x,i)=>{
+let q=`<div class="question"><h3>${x.q}</h3>`;
+x.o.forEach((op,j)=>{
+q+=`<label><input type="radio" name="q${i}" onclick="check(${i},${j})"> ${op}</label>`;
+});
+q+=`<div class="feedback" id="f${i}"></div></div>`;
+quiz.innerHTML+=q;
+});
+
+function check(i,j){
+let f=document.getElementById("f"+i);
+f.style.display="block";
+if(j===questions[i].c){
+f.textContent="✔️ إجابة صحيحة";
+f.className="feedback correct";
+}else{
+f.textContent="❌ إجابة خاطئة";
+f.className="feedback wrong";
+}
+}
+</script>
+</body>
+</html>
